@@ -1,6 +1,6 @@
 # Do more accurate price forecasts increase battery margins?
 
-[Italiano](README.md) · [Dashboard EN](https://salvatore-megna.github.io/Salvatore-Megna/Energia/en/index.html) · [Dashboard IT](https://salvatore-megna.github.io/Salvatore-Megna/Energia/it/index.html) · [Report (PDF, Italian)](reports/Energia_Megna_IT.pdf) · [Code and replication](technical/reproduce.en.md)
+[Project home](README.md) · [Italiano](README.it.md) · [Dashboard](https://salvatore-megna.github.io/Salvatore-Megna/Energia/en/index.html) · [One-page overview (PDF)](docs/project-page.pdf)
 
 In the 10 MWh, 5 MW base case for Sicily’s day-ahead market, **Ridge earned the highest simulated margin of the five strategies**. Over 148 days it earned **€24,493 more** than D−1, a benchmark that uses the previous day’s prices.
 

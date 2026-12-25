@@ -1,6 +1,6 @@
 # Come verificare lo studio
 
-[README](../README.md) · [English](reproduce.en.md) · [Dal prezzo al programma di scambio](dispatch.md) · [Rapporto](../reports/Energia_Megna_IT.pdf)
+[Analisi in italiano](../README.it.md) · [English](reproduce.en.md) · [Dal prezzo al programma di scambio](dispatch.md) · [Rapporto](../reports/Energia_Megna_IT.pdf)
 
 | Obiettivo | Ingresso | Che cosa si verifica |
 | --- | --- | --- |

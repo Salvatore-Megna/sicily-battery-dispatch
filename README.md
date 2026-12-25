@@ -1,45 +1,46 @@
-# Prevedere meglio i prezzi aumenta il margine della batteria?
+# Electricity Price Forecasting and Battery Dispatch in Sicily
 
-[English](README.en.md) · [Dashboard IT](https://salvatore-megna.github.io/Salvatore-Megna/Energia/it/index.html) · [Dashboard EN](https://salvatore-megna.github.io/Salvatore-Megna/Energia/en/index.html) · [Rapporto PDF](reports/Energia_Megna_IT.pdf) · [Codice e replica](technical/reproduce.md)
+**Python · Electricity markets · Time series forecasting · Dynamic programming**
 
-In Sicilia, nella configurazione base da 10 MWh e 5 MW, **Ridge ha ottenuto il margine simulato più alto fra cinque strategie**. In 148 giorni ha reso **24.493 € in più** rispetto a D−1, che usa i prezzi del giorno precedente.
+A battery operator must decide when to buy and sell electricity before the next day’s prices are known. A forecast can be accurate for most of the day and still miss the few hours when trading pays. I compared five forecasting strategies in Sicily’s day-ahead market to find out which one produced the highest simulated margin.
 
-Una previsione più precisa può però suggerire scambi meno redditizi. Rispetto ai prezzi di sette giorni prima (D−7), il Gradient Boosting ha ridotto l’errore assoluto medio del **12,2%** e il margine di **14.456 €**.
+## Reports and dashboards
 
-[![Margine simulato cumulato di Ridge meno D−1. Lo scarto raggiunge 24.493 € nelle 148 giornate valide da luglio a novembre 2026.](assets/preview-it.svg)](https://salvatore-megna.github.io/Salvatore-Megna/Energia/it/index.html)
+| Resource | English | Italiano |
+| --- | --- | --- |
+| Dashboard | [Open dashboard](https://salvatore-megna.github.io/Salvatore-Megna/Energia/en/index.html) | [Apri la dashboard](https://salvatore-megna.github.io/Salvatore-Megna/Energia/it/index.html) |
+| Analysis | [Read the study](README.en.md) | [Leggi lo studio](README.it.md) |
+| PDF | [One-page overview](docs/project-page.pdf) | [Rapporto completo · 31 pagine](reports/Energia_Megna_IT.pdf) |
 
-<sub>Prezzi zonali MGP Sicilia a 15 minuti tramite Energy-Charts di Fraunhofer ISE. Elaborazione indipendente di Salvatore Megna, con assistenza di intelligenza artificiale per analisi e redazione. Risultati e interpretazioni non costituiscono comunicazioni ufficiali del Gestore dei Mercati Energetici S.p.A. (GME).</sub>
+## At a glance
 
-## Stesso volume venduto, orari diversi
+| Study design | Details |
+| --- | --- |
+| Market | Sicily bidding zone, Italian day-ahead market (MGP) |
+| Battery | 10 MWh of storage capacity and 5 MW of power in the base case |
+| Development | April–June 2026, 91 days |
+| Evaluation | July–November 2026, 148 of 153 days with usable data |
+| Outcome | Sales revenue less charging and degradation costs, calculated at 15-minute intervals |
 
-Il giorno prima della consegna, chi gestisce la batteria deve scegliere quando caricarla e quando vendere energia. Per ciascuna previsione ho calcolato il programma di scambio con la [programmazione dinamica](src/sicily/dispatch.py), rispettando i vincoli di una batteria da 10 MWh e 5 MW. Ho poi valutato ogni programma ai prezzi osservati sul Mercato del Giorno Prima.
+## Key results
 
-Tra luglio e novembre 2026, nelle 148 giornate valide su 153, Ridge e D−1 hanno venduto entrambi **1.406 MWh**. L’usura è costata quindi lo stesso. Il 67,5% del vantaggio di Ridge deriva dai minori costi di ricarica.
+**Ridge produced the highest simulated margin, €188,190.** Using the previous day’s prices (D−1) yielded €163,697. Both strategies sold 1,406 MWh. Buying electricity at lower prices accounted for €16,537 of the €24,493 difference. The remaining €7,956 came from selling at higher prices.
 
-| Configurazione base | Ridge | D−1 | Effetto sul margine |
-| --- | ---: | ---: | ---: |
-| Ricavi | 402.697 € | 394.741 € | +7.956 € |
-| Costo di ricarica | 208.883 € | 225.420 € | +16.537 € |
-| Usura | 5.624 € | 5.624 € | 0 € |
-| **Margine simulato** | **188.190 €** | **163.697 €** | **+24.493 €** |
+[![Over 148 days, the cumulative simulated margin advantage of Ridge over D−1 reached €24,493.](assets/preview-en.svg)](https://salvatore-megna.github.io/Salvatore-Megna/Energia/en/index.html)
 
-A programmi fissi, il [bootstrap appaiato a blocchi](src/evidence/results.py) stima per il vantaggio complessivo un intervallo di confidenza al 95% da 16.908 a 32.665 €. Per stabilire quanto varrebbe Ridge per un’impresa servono i programmi effettivi del gestore e i costi di adozione.
+<sub>Quarter-hourly prices for the Sicily bidding zone in the Italian day-ahead market (MGP) via Energy-Charts, Fraunhofer ISE. Independent analysis by Salvatore Megna, with AI assistance in analysis and writing. Results and interpretations are not official statements by Gestore dei Mercati Energetici S.p.A. (GME).</sub>
 
-## Perché ho mantenuto Ridge
+**Forecast accuracy and trading performance ranked the strategies differently.** Compared with using prices from a week earlier, Gradient Boosting reduced mean absolute error by 12.2% but generated €14,456 less margin.
 
-Ho riservato allo sviluppo i **91 giorni da aprile a giugno 2026**. Nella selezione iniziale, Ridge con λ = 0,01 ha commesso l’errore medio assoluto più basso fra le due penalizzazioni provate. Ho poi approfondito tre ipotesi in [14 confronti esplorativi](technical/reproduce.md), escludendo le 148 giornate storiche dalle decisioni di sviluppo.
+## Methodology
 
-- **Cambiare il criterio di scelta.** Massimizzando il margine degli 84 giorni precedenti, la selezione del solo λ ha reso 97 € più di Ridge iniziale. La selezione congiunta di λ, finestra di stima e frequenza di ristima ha reso 88 € in più rispetto allo stesso riferimento. Entrambe le stime restano incerte.
-- **Prevedere meglio la curva dei prezzi.** Ho confrontato anche LightGBM, N-HiTS e combinazioni di previsioni. Il correttore neurale ha ridotto l’errore medio assoluto di Ridge del 5,11%. In 19 delle 61 giornate in cui è stato più preciso, il margine è diminuito.
-- **Dare più peso agli errori che cambiano il valore degli scambi.** Per la [rete Spread](src/neural.py) ho costruito una funzione di perdita che considera 132 coppie di finestre di acquisto e vendita. Spread ha reso 5.937 € in meno di Ridge. Il confronto con la stessa rete senza penalità aggiuntiva lascia incerto l’effetto specifico della penalità.
+I compared three benchmarks based on past prices with Ridge and Gradient Boosting. For each forecast, I used [dynamic programming](src/sicily/dispatch.py) to schedule charging and discharging under the same operating constraints. I then valued each schedule at observed prices.
 
-Il vantaggio stimato del correttore è di **417 €**, con intervallo nominale al 95% da −198 a +1.013 €. La soglia di ricerca di 910 € era un requisito necessario insieme alla stabilità statistica ed economica. Per proporre un’alternativa a Ridge occorre una verifica su dati nuovi.
+A paired bootstrap in seven-day blocks gave a 95% confidence interval of €16,908 to €32,665 for the gain over D−1, holding the schedules fixed. Estimating what an operator could earn in practice would require its current trading schedule and implementation costs.
 
-## Verificare il risultato
+## Reproduce the results
 
-Per consultare la dashboard offline, estrai il progetto e apri `docs/it/index.html` o `docs/en/index.html` nel browser. Nel calendario seleziona il 26 novembre e passa da 10 a 20 MWh. D−1 perde meno nella prima configurazione, Ridge nella seconda.
-
-Con Python 3.12, dalla radice del progetto, puoi ricostruire il vantaggio di **24.492,99 €** e gli intervalli usando gli aggregati incorporati negli HTML.
+With Python 3.12, run the following commands from the repository root to verify the published aggregates and confidence intervals.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -47,4 +48,12 @@ python -m src.evidence
 python -m unittest discover -s tests -v
 ```
 
-Per [ristimare le cinque strategie](technical/dispatch.md) serve una copia autorizzata dei prezzi storici. Per i 14 confronti esplorativi puoi verificare i risultati aggregati e ispezionare il codice di selezione e della rete Spread. La [guida tecnica](technical/reproduce.md) specifica quali esperimenti richiedono dati o procedure aggiuntive. Il [rapporto completo in italiano](reports/Energia_Megna_IT.pdf) documenta anche i limiti sulla disponibilità dei dati prima dell’asta.
+Refitting the models requires a separately obtained price series. The [replication guide](technical/reproduce.en.md) describes the inputs and optional dependencies.
+
+## Repository contents
+
+- [Forecasts and dispatch](technical/dispatch.md#from-price-forecasts-to-dispatch) and [data sources](technical/sources.md)
+- [Statistical checks and figures](src/evidence/) and [tests](tests/)
+- [One-page overview in LaTeX](docs/project-page.tex)
+
+For offline use, extract the repository and open `docs/en/index.html` or `docs/it/index.html`.

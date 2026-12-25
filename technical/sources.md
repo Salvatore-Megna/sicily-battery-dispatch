@@ -1,6 +1,6 @@
 # Fonti e software · Data and software
 
-[Italiano](../README.md) · [English](../README.en.md) · [Rapporto IT, pagina 31](../reports/Energia_Megna_IT.pdf)
+[Italiano](../README.it.md) · [English](../README.en.md) · [Rapporto IT, pagina 31](../reports/Energia_Megna_IT.pdf)
 
 ## Dati e responsabilità
 

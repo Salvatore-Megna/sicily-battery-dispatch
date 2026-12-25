@@ -1,6 +1,6 @@
 # Dalla previsione al programma di scambio
 
-[Italiano](../README.md) · [English](../README.en.md) · [English technical notes](#from-price-forecasts-to-dispatch)
+[Italiano](../README.it.md) · [English](../README.en.md) · [English technical notes](#from-price-forecasts-to-dispatch)
 
 Questo modulo riproduce la procedura delle cinque strategie storiche descritta nelle sezioni 2–4 del [rapporto](../reports/Energia_Megna_IT.pdf). La selezione iniziale su aprile–giugno precede la valutazione di luglio–novembre. Le 14 prove esplorative successive hanno protocolli propri e restano fuori da questa procedura.
 
