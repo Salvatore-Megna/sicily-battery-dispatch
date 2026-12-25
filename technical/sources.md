@@ -1,6 +1,6 @@
 # Fonti e software · Data and software
 
-[Italiano](../README.it.md) · [English](../README.en.md) · [Rapporto IT, pagina 31](../reports/Energia_Megna_IT.pdf)
+[Italiano](../README.it.md) · [English](../README.md) · [Rapporto IT, pagina 31](../reports/sicily-battery-dispatch-report-it.pdf) · [Report EN, page 31](../reports/sicily-battery-dispatch-report-en.pdf)
 
 ## Dati e responsabilità
 
@@ -16,7 +16,7 @@ Quarter-hourly prices for the Sicily bidding zone in the Italian day-ahead marke
 
 The study covers 1 October 2025 to 30 November 2026. The dashboards embed aggregate simulation results. Keep the credits, assumptions and limitations with any charts or local CSV exports. Raw prices, quarter-hourly curves and research weather data are excluded. This portfolio presentation grants no right to redistribute market data or use them commercially.
 
-The project covers problem formulation, the comparison of forecasts and dispatch schedules, the economic loss function, interpretation and visualisation. AI assistance also supported implementation, testing, editing and translation. The research references are in the Italian report.
+The project covers problem formulation, the comparison of forecasts and dispatch schedules, the economic loss function, interpretation and visualisation. AI assistance also supported implementation, testing, editing and translation. Both editions of the report include the research references.
 
 ## Componenti · Components
 
@@ -31,3 +31,9 @@ The project covers problem formulation, the comparison of forecasts and dispatch
 Gli avvisi completi dei componenti incorporati sono nel sorgente HTML. Il software di terzi mantiene le proprie condizioni. Il progetto non aggiunge una licenza generale.
 
 Full notices for bundled components are embedded in the HTML source. Third-party terms remain in effect. No project-wide licence is granted.
+
+## Publication credits · Crediti editoriali
+
+Salvatore Megna, 2026. The cover illustration was generated with OpenAI’s image generation tool for this project. It is an illustration, independent of the empirical results. The figures use the study’s data. AI tools also assisted with the English edition and editorial review.
+
+Salvatore Megna, 2026. L’illustrazione di copertina è stata generata con lo strumento di OpenAI per questo progetto. I grafici derivano dai dati dello studio. Strumenti di intelligenza artificiale hanno assistito anche nella traduzione inglese e nella revisione editoriale.

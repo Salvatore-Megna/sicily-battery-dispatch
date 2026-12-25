@@ -1,8 +1,8 @@
 # Dalla previsione al programma di scambio
 
-[Italiano](../README.it.md) · [English](../README.en.md) · [English technical notes](#from-price-forecasts-to-dispatch)
+[Italiano](../README.it.md) · [English](../README.md) · [English technical notes](#from-price-forecasts-to-dispatch)
 
-Questo modulo riproduce la procedura delle cinque strategie storiche descritta nelle sezioni 2–4 del [rapporto](../reports/Energia_Megna_IT.pdf). La selezione iniziale su aprile–giugno precede la valutazione di luglio–novembre. Le 14 prove esplorative successive hanno protocolli propri e restano fuori da questa procedura.
+Questo modulo riproduce la procedura delle cinque strategie storiche descritta nelle sezioni 2–4 del [rapporto](../reports/sicily-battery-dispatch-report-it.pdf). La selezione iniziale su aprile–giugno precede la valutazione di luglio–novembre. Le 14 prove esplorative successive hanno protocolli propri e restano fuori da questa procedura.
 
 ## Una prova senza dati di mercato
 
@@ -53,7 +53,7 @@ Si conservano le 92 o 100 osservazioni dei cambi d’ora. Si interpola soltanto 
 
 ## From price forecasts to dispatch
 
-Run the Python example and the two checks above from the project root using Python 3.12 and the packages in [requirements.txt](../requirements.txt). The two synthetic forecasts illustrate the decision at stake. The first captures a profitable spread despite a large error in price levels. The second cuts MAE from €50 to €11 per MWh but leaves the battery idle. The €9.04 difference is an illustrative calculation. The market results are reported separately in [the study](../reports/Energia_Megna_IT.pdf), sections 2–4.
+Run the Python example and the two checks above from the project root using Python 3.12 and the packages in [requirements.txt](../requirements.txt). The two synthetic forecasts illustrate the decision at stake. The first captures a profitable spread despite a large error in price levels. The second cuts MAE from €50 to €11 per MWh but leaves the battery idle. The €9.04 difference is an illustrative calculation. The market results are reported separately in [the study](../reports/sicily-battery-dispatch-report-en.pdf), sections 2–4.
 
 **Re-estimation requires the authorised historical Energy-Charts JSON.** The command above reads a local file only. It validates the original terms, units and UTC grid of 40,900 quarter hours for the Sicily bidding zone from 1 October 2025 through 30 November 2026. The sample hash covers Unix seconds and integer cents or missing values. A fresh export may differ. The study assumes previous auction outcomes were available at 11:00 Italian time on the day before delivery. The exact versions received at each forecast origin are unknown.
 

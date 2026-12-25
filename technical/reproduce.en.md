@@ -1,6 +1,6 @@
 # Reproducing the results
 
-[README](../README.en.md) · [Italiano](reproduce.md) · [Forecasts and dispatch](dispatch.md#from-price-forecasts-to-dispatch) · [Report in Italian](../reports/Energia_Megna_IT.pdf)
+[README](../README.md) · [Italiano](reproduce.md) · [Forecasts and dispatch](dispatch.md#from-price-forecasts-to-dispatch) · [English report](../reports/sicily-battery-dispatch-report-en.pdf)
 
 | Task | Input | What you can check |
 | --- | --- | --- |
